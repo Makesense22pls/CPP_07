@@ -1,7 +1,7 @@
 #ifndef ARRAY_HPP
 #define ARRAY_HPP
 
-#include <stdexcept>
+#include <stdlib.h>
 
 template <typename T>
 class Array
@@ -11,6 +11,14 @@ class Array
 		unsigned int _size;
 
 	public:
+	        class OutOfBoundsException : public std::exception
+			{
+			    public:
+				virtual const char* what() const throw()
+				{
+					return "Index out of bounds";
+				}
+			};
 		Array() : _array(NULL), _size(0){
 		}
 
@@ -51,7 +59,7 @@ class Array
 		T &operator[](unsigned int index)
 		{
 			if (index >= _size)
-				throw std::out_of_range("Index out of bounds");
+				throw OutOfBoundsException();
 			return (_array[index]);
 		}
 
